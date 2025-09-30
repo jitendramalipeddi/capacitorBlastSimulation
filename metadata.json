@@ -1,0 +1,5 @@
+{
+  "name": "Capacitor Simulation",
+  "description": "An interactive simulation showing what happens when a polarized capacitor is connected incorrectly to a circuit, with explanations from Gemini.",
+  "requestFramePermissions": []
+}

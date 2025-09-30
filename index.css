@@ -1,0 +1,522 @@
+:root {
+  --background-color: #f0f4f8;
+  --text-color: #333;
+  --primary-color: #4a90e2;
+  --success-color: #50e3c2;
+  --danger-color: #e35050;
+  --warning-color: #f39c12;
+  --component-bg: #ffffff;
+  --border-color: #d1d9e6;
+  --font-family: 'Roboto Mono', monospace;
+  --wire-color: #555;
+  --wire-width: 4px;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+#root {
+  width: 100%;
+  max-width: 800px;
+}
+
+.container {
+  background-color: var(--component-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+h1 {
+  font-size: 2.5em;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+p {
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+/* --- CIRCUIT --- */
+.circuit-container {
+  position: relative;
+  width: 700px;
+  height: 400px;
+  margin: 40px auto;
+  transform: scale(0.9);
+}
+
+.component {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* Battery */
+.battery {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+}
+.battery-body {
+  width: 50px;
+  height: 80px;
+  background-color: #444;
+  border: 2px solid #222;
+  border-radius: 6px;
+  position: relative;
+}
+.battery-body::before, .battery-body::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 8px;
+  background-color: #ccc;
+  border: 1px solid #999;
+}
+.battery-body::before { top: -8px; border-radius: 3px 3px 0 0; }
+.battery-body::after { bottom: -8px; border-radius: 0 0 3px 3px; }
+
+.battery-terminal-positive, .battery-terminal-negative {
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 1.5em;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.battery-terminal-positive { top: 5px; }
+.battery-terminal-negative { bottom: 5px; }
+
+.battery-voltage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+
+/* Wires - new layout */
+.wire {
+  position: absolute;
+  background-color: var(--wire-color);
+  z-index: -1;
+}
+/* Path: Battery(+) -> Top-Left -> Resistor */
+.w1 { top: 160px; left: 25px; width: 100px; height: var(--wire-width); }
+.w2 { top: 0; left: 125px; width: var(--wire-width); height: 162px; }
+.w3 { top: 0; left: 125px; width: 155px; height: var(--wire-width); }
+
+/* Path: Resistor -> Top-Right -> Switch */
+.w4 { top: 0; left: 420px; width: 280px; height: var(--wire-width); }
+.w5 { top: 0; right: 0; width: var(--wire-width); height: 155px; }
+
+/* Path: Switch -> Bottom-Right -> Capacitor */
+.w6 { bottom: 0; right: 0; width: var(--wire-width); height: 155px; }
+.w7 { bottom: 0; right: 0; width: 335px; height: var(--wire-width); } /* From right to capacitor */
+
+/* Path: Capacitor -> Bottom-Left -> Battery(-) */
+.w8 { bottom: 0; left: 125px; width: 210px; height: var(--wire-width); } /* From left to capacitor */
+.w9 { bottom: 0; left: 125px; width: var(--wire-width); height: 160px; }
+.w10 { top: 240px; left: 25px; width: 100px; height: var(--wire-width); }
+
+/* Resistor */
+.resistor {
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+}
+.resistor-body {
+  width: 80px;
+  height: 30px;
+  background-color: #ffcc80;
+  border: 2px solid #d9a460;
+  border-radius: 15px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  position: relative;
+}
+.resistor-wire-left, .resistor-wire-right {
+  width: 30px;
+  height: var(--wire-width);
+  background-color: var(--wire-color);
+}
+.band { height: 100%; width: 8px; }
+/* Color code classes */
+.band.black { background-color: #000; }
+.band.brown { background-color: #964B00; }
+.band.red { background-color: #f00; }
+.band.orange { background-color: #ffa500; }
+.band.yellow { background-color: #ff0; }
+.band.green { background-color: #008000; }
+.band.blue { background-color: #00f; }
+.band.violet { background-color: #ee82ee; }
+.band.grey { background-color: #808080; }
+.band.white { background-color: #fff; border: 1px solid #ccc; }
+.band.gold { background-color: #ffd700; }
+
+
+/* Switch */
+.switch-container {
+  top: 50%;
+  right: -10px;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+}
+.switch-base {
+  width: 20px;
+  height: 20px;
+  background-color: #d4ac0d;
+  border: 2px solid #a0820a;
+  border-radius: 50%;
+}
+.switch-lever {
+  width: 8px;
+  height: 70px;
+  background-color: #e57373;
+  border: 2px solid #c0392b;
+  border-radius: 4px;
+  transform-origin: top center;
+  transition: transform 0.3s ease-in-out;
+  transform: rotate(45deg) translate(15px, 5px);
+  margin: 5px 0;
+}
+.switch-lever.closed {
+  transform: rotate(0deg);
+}
+
+/* Capacitor - NEW realistic version */
+.capacitor {
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 0);
+  width: 50px;
+  height: 95px; /* body + pin height */
+  transition: opacity 0.5s ease;
+  opacity: 0;
+}
+.capacitor.ready { opacity: 1; }
+.capacitor.incorrect-safe { animation: shake 0.82s cubic-bezier(.36,.07,.19,.97) both; }
+
+
+.capacitor-body {
+  position: absolute;
+  bottom: 25px; /* Sits on top of the pins */
+  left: 0;
+  width: 50px;
+  height: 70px;
+  background: linear-gradient(90deg, #3498db, #5dade2);
+  border: 2px solid #2a7aaf;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.capacitor-pin {
+    position: absolute;
+    bottom: 0;
+    width: var(--wire-width);
+    background-color: var(--wire-color);
+}
+.pin-long { /* Positive Pin */
+    left: 10px;
+    height: 35px;
+}
+.pin-short { /* Negative Pin */
+    right: 10px;
+    height: 25px;
+}
+
+
+.capacitor.charging .capacitor-body::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: hsla(168, 76%, 60%, 0.8);
+  animation: charge-up 2s linear forwards;
+  z-index: 1;
+}
+
+.capacitor.blown .capacitor-body {
+  background: #4a4a4a; /* Dark, burnt color */
+  border-color: #222;
+}
+.capacitor.blown .capacitor-body::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 6px;
+  background: #222;
+  border-radius: 2px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.8);
+}
+
+.capacitor-stripe {
+  position: absolute;
+  right: 5px;
+  top: 0;
+  width: 15px;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.5);
+  z-index: 2;
+}
+.capacitor-stripe::before {
+  content: '−';
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #333;
+  font-weight: bold;
+}
+
+.blast-container {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 150px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.fire-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,200,0,1) 30%, rgba(239,108,0,1) 60%, rgba(227,80,80,0) 80%);
+  opacity: 0;
+  animation: fire-burst 0.5s ease-out forwards;
+}
+
+.smoke {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(circle, rgba(100, 100, 100, 0.8) 0%, rgba(128, 128, 128, 0) 70%);
+  border-radius: 50%;
+  opacity: 0;
+  transform-origin: bottom center;
+  animation: smoke-rise 1.5s ease-out forwards;
+  animation-delay: 0.2s;
+}
+.smoke.s2 { animation-delay: 0.4s; animation-duration: 1.8s; left: 30%; }
+.smoke.s3 { animation-delay: 0.6s; animation-duration: 1.6s; left: 60%; }
+
+.spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background-color: #ffc107;
+  border-radius: 50%;
+  opacity: 0;
+  animation: spark-fly 0.6s ease-out forwards;
+}
+
+.spark.s1 { --tx: 0px; --ty: -90px; animation-delay: 0.05s; }
+.spark.s2 { --tx: 70px; --ty: -70px; animation-delay: 0.1s; }
+.spark.s3 { --tx: 80px; --ty: 30px; animation-delay: 0s; }
+.spark.s4 { --tx: -70px; --ty: -70px; animation-delay: 0.15s; }
+.spark.s5 { --tx: -80px; --ty: 30px; animation-delay: 0.08s; }
+
+@keyframes charge-up {
+  from { height: 0%; }
+  to { height: 100%; }
+}
+
+@keyframes fire-burst {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(2.5); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@keyframes smoke-rise {
+  0% { transform: translate(-50%, 0) scale(0.5); opacity: 1; }
+  100% { transform: translate(-50%, -150px) scale(2.5); opacity: 0; }
+}
+
+@keyframes spark-fly {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate(-50%, 0) translate(-1px, 0); }
+  20%, 80% { transform: translate(-50%, 0) translate(2px, 0); }
+  30%, 50%, 70% { transform: translate(-50%, 0) translate(-4px, 0); }
+  40%, 60% { transform: translate(-50%, 0) translate(4px, 0); }
+}
+
+/* --- CURRENT FLOW --- */
+.current-flow {
+  position: absolute;
+  background: repeating-linear-gradient(-45deg, var(--primary-color), var(--primary-color) 5px, transparent 5px, transparent 10px);
+  background-size: 200% 200%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.current-flow.animate {
+  opacity: 1;
+  animation: move-dots 4s linear infinite;
+}
+.current-flow.w1 { top: 160px; left: 25px; width: 100px; height: var(--wire-width); }
+.current-flow.w2 { top: 0; left: 125px; width: var(--wire-width); height: 162px; animation-direction: reverse;}
+.current-flow.w3 { top: 0; left: 125px; width: 155px; height: var(--wire-width); }
+.current-flow.w4 { top: 0; left: 420px; width: 280px; height: var(--wire-width); }
+.current-flow.w5 { top: 0; right: 0; width: var(--wire-width); height: 155px; animation-direction: reverse;}
+.current-flow.w6 { bottom: 0; right: 0; width: var(--wire-width); height: 155px; }
+.current-flow.w7 { bottom: 0; right: 0; width: 335px; height: var(--wire-width); animation-direction: reverse;}
+.current-flow.w8 { bottom: 0; left: 125px; width: 210px; height: var(--wire-width); animation-direction: reverse;}
+.current-flow.w9 { bottom: 0; left: 125px; width: var(--wire-width); height: 160px; }
+.current-flow.w10 { top: 240px; left: 25px; width: 100px; height: var(--wire-width); animation-direction: reverse;}
+
+
+@keyframes move-dots {
+  from { background-position: 0 0; }
+  to { background-position: 56.56px 0; } /* sqrt(2) * 40px */
+}
+
+/* --- CONTROLS & UI --- */
+.controls {
+  margin-top: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  height: 45px;
+}
+
+button {
+  font-family: var(--font-family);
+  font-size: 1em;
+  padding: 12px 24px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 700;
+  min-width: 180px;
+}
+
+button:disabled { cursor: not-allowed; opacity: 0.6; }
+
+.btn-flip {
+  background-color: var(--warning-color);
+  color: white;
+}
+.btn-flip:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+}
+
+.btn-reset {
+  background-color: var(--primary-color);
+  color: white;
+}
+.btn-reset:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(74, 144, 226, 0.4);
+}
+
+.parameter-controls {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-group label {
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+input[type="range"] {
+    width: 250px;
+}
+
+.status-message {
+  font-size: 1.2em;
+  font-weight: bold;
+  height: 30px;
+  margin-bottom: 20px;
+  transition: color 0.3s ease-in-out;
+}
+
+.status-message.success { color: #27ae60; }
+.status-message.danger { color: var(--danger-color); }
+.status-message.warning { color: var(--warning-color); }
+
+.threshold-display {
+  margin-top: -10px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background-color: #e9ecef;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.threshold-display p {
+  margin: 0;
+  padding: 0;
+  font-size: 1.1em;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.threshold-display p strong {
+  color: var(--danger-color);
+  font-size: 1.2em;
+}
+
+.threshold-display span {
+  font-size: 0.9em;
+  color: #6c757d;
+  display: block;
+  margin-top: 4px;
+}
